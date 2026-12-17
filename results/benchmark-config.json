@@ -1,0 +1,55 @@
+{
+  "command": [
+    "build/bin/sd-server",
+    "--diffusion-model",
+    "models/qwen-image-2.1-Q4_K_M.gguf",
+    "--vae",
+    "models/qwen_image_2.1_vae_bf16.safetensors",
+    "--llm",
+    "models/Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf",
+    "--backend",
+    "MTL0",
+    "--fa",
+    "--mmap",
+    "--eager-load",
+    "--threads",
+    "8",
+    "--listen-ip",
+    "127.0.0.1",
+    "--listen-port",
+    "18791",
+    "--steps",
+    "20",
+    "--cfg-scale",
+    "6.0",
+    "--sampling-method",
+    "euler",
+    "--log-level",
+    "info"
+  ],
+  "base_url": "http://127.0.0.1:18791",
+  "request": {
+    "prompt": "A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \"QWEN IMAGE\", detailed fur, realistic photography, warm natural lighting.",
+    "negative_prompt": "",
+    "width": 1024,
+    "height": 1024,
+    "steps": 20,
+    "cfg_scale": 6.0,
+    "seed": 42,
+    "batch_size": 1,
+    "sampler_name": "Euler"
+  },
+  "hardware": {
+    "chip": "Apple M1 Max",
+    "gpu_cores": 32,
+    "unified_memory_gib": 64,
+    "macos": "15.7.4"
+  },
+  "backend_commit": "2f886889e6e8b78738d6b87f7191f6018557c551",
+  "notes": [
+    "Throwaway feasibility benchmark",
+    "First measured request is not a cold OS shader-cache test; list-devices was run beforehand",
+    "Existing user applications remain running",
+    "Request latency includes PNG encoding and local HTTP transfer"
+  ]
+}

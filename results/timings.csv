@@ -1,0 +1,5 @@
+run,request_seconds,backend_generation_seconds,prompt_seconds,diffusion_seconds,vae_seconds,image
+1,948.8064423339674,948.63,0.51,930.27,17.82,run-1.png
+2,1040.9218303329544,1040.69,0.0,1022.57,18.1,run-2.png
+3,1067.1495903750183,1066.95,0.0,1048.69,18.25,run-3.png
+4,1070.7603365000105,1070.57,0.0,1052.5,18.06,run-4.png

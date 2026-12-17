@@ -1,0 +1,130 @@
+{
+  "config": {
+    "command": [
+      "build/bin/sd-server",
+      "--diffusion-model",
+      "models/qwen-image-2.1-Q4_K_M.gguf",
+      "--vae",
+      "models/qwen_image_2.1_vae_bf16.safetensors",
+      "--llm",
+      "models/Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf",
+      "--backend",
+      "MTL0",
+      "--fa",
+      "--mmap",
+      "--eager-load",
+      "--threads",
+      "8",
+      "--listen-ip",
+      "127.0.0.1",
+      "--listen-port",
+      "18791",
+      "--steps",
+      "20",
+      "--cfg-scale",
+      "6.0",
+      "--sampling-method",
+      "euler",
+      "--log-level",
+      "info"
+    ],
+    "base_url": "http://127.0.0.1:18791",
+    "request": {
+      "prompt": "A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \"QWEN IMAGE\", detailed fur, realistic photography, warm natural lighting.",
+      "negative_prompt": "",
+      "width": 1024,
+      "height": 1024,
+      "steps": 20,
+      "cfg_scale": 6.0,
+      "seed": 42,
+      "batch_size": 1,
+      "sampler_name": "Euler"
+    },
+    "hardware": {
+      "chip": "Apple M1 Max",
+      "gpu_cores": 32,
+      "unified_memory_gib": 64,
+      "macos": "15.7.4"
+    },
+    "backend_commit": "2f886889e6e8b78738d6b87f7191f6018557c551",
+    "notes": [
+      "Throwaway feasibility benchmark",
+      "First measured request is not a cold OS shader-cache test; list-devices was run beforehand",
+      "Existing user applications remain running",
+      "Request latency includes PNG encoding and local HTTP transfer"
+    ]
+  },
+  "runs": [
+    {
+      "run": 1,
+      "request_seconds": 948.8064423339674,
+      "image": "run-1.png",
+      "info": "{\"all_negative_prompts\":[\"\"],\"all_prompts\":[\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\"QWEN IMAGE\\\", detailed fur, realistic photography, warm natural lighting.\"],\"all_seeds\":[42],\"cfg_scale\":6.0,\"height\":1024,\"infotexts\":[\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\"QWEN IMAGE\\\", detailed fur, realistic photography, warm natural lighting.\\nSteps: 20, CFG scale: 6.000000, Guidance: 3.500000, Eta: inf, Seed: 42, Size: 1024x1024, Model: , RNG: cuda, Sampler: euler, TE: Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf, Unet: qwen-image-2.1-Q4_K_M.gguf, VAE: qwen_image_2.1_vae_bf16.safetensors, Version: stable-diffusion.cpp, SDCPP: {\\\"clip_skip\\\":-1,\\\"control_strength\\\":0.8999999761581421,\\\"generator\\\":{\\\"commit\\\":\\\"2f88688\\\",\\\"name\\\":\\\"stable-diffusion.cpp\\\",\\\"version\\\":\\\"master-920-2f88688\\\"},\\\"height\\\":1024,\\\"image_preprocess\\\":\\\"\\\",\\\"increase_ref_index\\\":false,\\\"ip_adapter_strength\\\":1.0,\\\"mode\\\":\\\"img_gen\\\",\\\"models\\\":{\\\"diffusion_model\\\":\\\"qwen-image-2.1-Q4_K_M.gguf\\\",\\\"llm\\\":\\\"Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf\\\",\\\"vae\\\":\\\"qwen_image_2.1_vae_bf16.safetensors\\\"},\\\"prompt\\\":{\\\"negative\\\":\\\"\\\",\\\"positive\\\":\\\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\\\\\"QWEN IMAGE\\\\\\\", detailed fur, realistic photography, warm natural lighting.\\\"},\\\"ref_image_args\\\":\\\"\\\",\\\"rng\\\":\\\"cuda\\\",\\\"sampling\\\":{\\\"custom_sigmas\\\":[],\\\"eta\\\":null,\\\"extra_sample_args\\\":\\\"\\\",\\\"flow_shift\\\":null,\\\"guidance\\\":{\\\"distilled_guidance\\\":3.5,\\\"img_cfg\\\":null,\\\"slg\\\":{\\\"end\\\":0.20000000298023224,\\\"layers\\\":[7,8,9],\\\"scale\\\":0.0,\\\"start\\\":0.009999999776482582},\\\"txt_cfg\\\":6.0},\\\"method\\\":\\\"euler\\\",\\\"shifted_timestep\\\":0,\\\"steps\\\":20},\\\"schema\\\":\\\"sdcpp.image.params/v1\\\",\\\"seed\\\":42,\\\"strength\\\":0.75,\\\"width\\\":1024}\"],\"prompt\":\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\"QWEN IMAGE\\\", detailed fur, realistic photography, warm natural lighting.\",\"sampler_name\":\"euler\",\"sd_model_name\":\"qwen-image-2.1-Q4_K_M.gguf\",\"sd_vae_name\":\"qwen_image_2.1_vae_bf16.safetensors\",\"seed\":42,\"steps\":20,\"version\":\"stable-diffusion.cpp\",\"width\":1024}",
+      "parameters": {
+        "batch_size": 1,
+        "cfg_scale": 6.0,
+        "height": 1024,
+        "negative_prompt": "",
+        "prompt": "A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \"QWEN IMAGE\", detailed fur, realistic photography, warm natural lighting.",
+        "sampler_name": "Euler",
+        "seed": 42,
+        "steps": 20,
+        "width": 1024
+      }
+    },
+    {
+      "run": 2,
+      "request_seconds": 1040.9218303329544,
+      "image": "run-2.png",
+      "info": "{\"all_negative_prompts\":[\"\"],\"all_prompts\":[\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\"QWEN IMAGE\\\", detailed fur, realistic photography, warm natural lighting.\"],\"all_seeds\":[42],\"cfg_scale\":6.0,\"height\":1024,\"infotexts\":[\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\"QWEN IMAGE\\\", detailed fur, realistic photography, warm natural lighting.\\nSteps: 20, CFG scale: 6.000000, Guidance: 3.500000, Eta: inf, Seed: 42, Size: 1024x1024, Model: , RNG: cuda, Sampler: euler, TE: Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf, Unet: qwen-image-2.1-Q4_K_M.gguf, VAE: qwen_image_2.1_vae_bf16.safetensors, Version: stable-diffusion.cpp, SDCPP: {\\\"clip_skip\\\":-1,\\\"control_strength\\\":0.8999999761581421,\\\"generator\\\":{\\\"commit\\\":\\\"2f88688\\\",\\\"name\\\":\\\"stable-diffusion.cpp\\\",\\\"version\\\":\\\"master-920-2f88688\\\"},\\\"height\\\":1024,\\\"image_preprocess\\\":\\\"\\\",\\\"increase_ref_index\\\":false,\\\"ip_adapter_strength\\\":1.0,\\\"mode\\\":\\\"img_gen\\\",\\\"models\\\":{\\\"diffusion_model\\\":\\\"qwen-image-2.1-Q4_K_M.gguf\\\",\\\"llm\\\":\\\"Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf\\\",\\\"vae\\\":\\\"qwen_image_2.1_vae_bf16.safetensors\\\"},\\\"prompt\\\":{\\\"negative\\\":\\\"\\\",\\\"positive\\\":\\\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\\\\\"QWEN IMAGE\\\\\\\", detailed fur, realistic photography, warm natural lighting.\\\"},\\\"ref_image_args\\\":\\\"\\\",\\\"rng\\\":\\\"cuda\\\",\\\"sampling\\\":{\\\"custom_sigmas\\\":[],\\\"eta\\\":null,\\\"extra_sample_args\\\":\\\"\\\",\\\"flow_shift\\\":null,\\\"guidance\\\":{\\\"distilled_guidance\\\":3.5,\\\"img_cfg\\\":null,\\\"slg\\\":{\\\"end\\\":0.20000000298023224,\\\"layers\\\":[7,8,9],\\\"scale\\\":0.0,\\\"start\\\":0.009999999776482582},\\\"txt_cfg\\\":6.0},\\\"method\\\":\\\"euler\\\",\\\"shifted_timestep\\\":0,\\\"steps\\\":20},\\\"schema\\\":\\\"sdcpp.image.params/v1\\\",\\\"seed\\\":42,\\\"strength\\\":0.75,\\\"width\\\":1024}\"],\"prompt\":\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\"QWEN IMAGE\\\", detailed fur, realistic photography, warm natural lighting.\",\"sampler_name\":\"euler\",\"sd_model_name\":\"qwen-image-2.1-Q4_K_M.gguf\",\"sd_vae_name\":\"qwen_image_2.1_vae_bf16.safetensors\",\"seed\":42,\"steps\":20,\"version\":\"stable-diffusion.cpp\",\"width\":1024}",
+      "parameters": {
+        "batch_size": 1,
+        "cfg_scale": 6.0,
+        "height": 1024,
+        "negative_prompt": "",
+        "prompt": "A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \"QWEN IMAGE\", detailed fur, realistic photography, warm natural lighting.",
+        "sampler_name": "Euler",
+        "seed": 42,
+        "steps": 20,
+        "width": 1024
+      }
+    },
+    {
+      "run": 3,
+      "request_seconds": 1067.1495903750183,
+      "image": "run-3.png",
+      "info": "{\"all_negative_prompts\":[\"\"],\"all_prompts\":[\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\"QWEN IMAGE\\\", detailed fur, realistic photography, warm natural lighting.\"],\"all_seeds\":[42],\"cfg_scale\":6.0,\"height\":1024,\"infotexts\":[\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\"QWEN IMAGE\\\", detailed fur, realistic photography, warm natural lighting.\\nSteps: 20, CFG scale: 6.000000, Guidance: 3.500000, Eta: inf, Seed: 42, Size: 1024x1024, Model: , RNG: cuda, Sampler: euler, TE: Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf, Unet: qwen-image-2.1-Q4_K_M.gguf, VAE: qwen_image_2.1_vae_bf16.safetensors, Version: stable-diffusion.cpp, SDCPP: {\\\"clip_skip\\\":-1,\\\"control_strength\\\":0.8999999761581421,\\\"generator\\\":{\\\"commit\\\":\\\"2f88688\\\",\\\"name\\\":\\\"stable-diffusion.cpp\\\",\\\"version\\\":\\\"master-920-2f88688\\\"},\\\"height\\\":1024,\\\"image_preprocess\\\":\\\"\\\",\\\"increase_ref_index\\\":false,\\\"ip_adapter_strength\\\":1.0,\\\"mode\\\":\\\"img_gen\\\",\\\"models\\\":{\\\"diffusion_model\\\":\\\"qwen-image-2.1-Q4_K_M.gguf\\\",\\\"llm\\\":\\\"Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf\\\",\\\"vae\\\":\\\"qwen_image_2.1_vae_bf16.safetensors\\\"},\\\"prompt\\\":{\\\"negative\\\":\\\"\\\",\\\"positive\\\":\\\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\\\\\"QWEN IMAGE\\\\\\\", detailed fur, realistic photography, warm natural lighting.\\\"},\\\"ref_image_args\\\":\\\"\\\",\\\"rng\\\":\\\"cuda\\\",\\\"sampling\\\":{\\\"custom_sigmas\\\":[],\\\"eta\\\":null,\\\"extra_sample_args\\\":\\\"\\\",\\\"flow_shift\\\":null,\\\"guidance\\\":{\\\"distilled_guidance\\\":3.5,\\\"img_cfg\\\":null,\\\"slg\\\":{\\\"end\\\":0.20000000298023224,\\\"layers\\\":[7,8,9],\\\"scale\\\":0.0,\\\"start\\\":0.009999999776482582},\\\"txt_cfg\\\":6.0},\\\"method\\\":\\\"euler\\\",\\\"shifted_timestep\\\":0,\\\"steps\\\":20},\\\"schema\\\":\\\"sdcpp.image.params/v1\\\",\\\"seed\\\":42,\\\"strength\\\":0.75,\\\"width\\\":1024}\"],\"prompt\":\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\"QWEN IMAGE\\\", detailed fur, realistic photography, warm natural lighting.\",\"sampler_name\":\"euler\",\"sd_model_name\":\"qwen-image-2.1-Q4_K_M.gguf\",\"sd_vae_name\":\"qwen_image_2.1_vae_bf16.safetensors\",\"seed\":42,\"steps\":20,\"version\":\"stable-diffusion.cpp\",\"width\":1024}",
+      "parameters": {
+        "batch_size": 1,
+        "cfg_scale": 6.0,
+        "height": 1024,
+        "negative_prompt": "",
+        "prompt": "A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \"QWEN IMAGE\", detailed fur, realistic photography, warm natural lighting.",
+        "sampler_name": "Euler",
+        "seed": 42,
+        "steps": 20,
+        "width": 1024
+      }
+    },
+    {
+      "run": 4,
+      "request_seconds": 1070.7603365000105,
+      "image": "run-4.png",
+      "info": "{\"all_negative_prompts\":[\"\"],\"all_prompts\":[\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\"QWEN IMAGE\\\", detailed fur, realistic photography, warm natural lighting.\"],\"all_seeds\":[42],\"cfg_scale\":6.0,\"height\":1024,\"infotexts\":[\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\"QWEN IMAGE\\\", detailed fur, realistic photography, warm natural lighting.\\nSteps: 20, CFG scale: 6.000000, Guidance: 3.500000, Eta: inf, Seed: 42, Size: 1024x1024, Model: , RNG: cuda, Sampler: euler, TE: Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf, Unet: qwen-image-2.1-Q4_K_M.gguf, VAE: qwen_image_2.1_vae_bf16.safetensors, Version: stable-diffusion.cpp, SDCPP: {\\\"clip_skip\\\":-1,\\\"control_strength\\\":0.8999999761581421,\\\"generator\\\":{\\\"commit\\\":\\\"2f88688\\\",\\\"name\\\":\\\"stable-diffusion.cpp\\\",\\\"version\\\":\\\"master-920-2f88688\\\"},\\\"height\\\":1024,\\\"image_preprocess\\\":\\\"\\\",\\\"increase_ref_index\\\":false,\\\"ip_adapter_strength\\\":1.0,\\\"mode\\\":\\\"img_gen\\\",\\\"models\\\":{\\\"diffusion_model\\\":\\\"qwen-image-2.1-Q4_K_M.gguf\\\",\\\"llm\\\":\\\"Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf\\\",\\\"vae\\\":\\\"qwen_image_2.1_vae_bf16.safetensors\\\"},\\\"prompt\\\":{\\\"negative\\\":\\\"\\\",\\\"positive\\\":\\\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\\\\\"QWEN IMAGE\\\\\\\", detailed fur, realistic photography, warm natural lighting.\\\"},\\\"ref_image_args\\\":\\\"\\\",\\\"rng\\\":\\\"cuda\\\",\\\"sampling\\\":{\\\"custom_sigmas\\\":[],\\\"eta\\\":null,\\\"extra_sample_args\\\":\\\"\\\",\\\"flow_shift\\\":null,\\\"guidance\\\":{\\\"distilled_guidance\\\":3.5,\\\"img_cfg\\\":null,\\\"slg\\\":{\\\"end\\\":0.20000000298023224,\\\"layers\\\":[7,8,9],\\\"scale\\\":0.0,\\\"start\\\":0.009999999776482582},\\\"txt_cfg\\\":6.0},\\\"method\\\":\\\"euler\\\",\\\"shifted_timestep\\\":0,\\\"steps\\\":20},\\\"schema\\\":\\\"sdcpp.image.params/v1\\\",\\\"seed\\\":42,\\\"strength\\\":0.75,\\\"width\\\":1024}\"],\"prompt\":\"A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \\\"QWEN IMAGE\\\", detailed fur, realistic photography, warm natural lighting.\",\"sampler_name\":\"euler\",\"sd_model_name\":\"qwen-image-2.1-Q4_K_M.gguf\",\"sd_vae_name\":\"qwen_image_2.1_vae_bf16.safetensors\",\"seed\":42,\"steps\":20,\"version\":\"stable-diffusion.cpp\",\"width\":1024}",
+      "parameters": {
+        "batch_size": 1,
+        "cfg_scale": 6.0,
+        "height": 1024,
+        "negative_prompt": "",
+        "prompt": "A lovely orange cat sitting on a wooden table in a sunlit cafe, holding a small white sign that reads \"QWEN IMAGE\", detailed fur, realistic photography, warm natural lighting.",
+        "sampler_name": "Euler",
+        "seed": 42,
+        "steps": 20,
+        "width": 1024
+      }
+    }
+  ],
+  "startup_to_ready_seconds": 3.049195665982552,
+  "warm_median_request_seconds": 1067.1495903750183,
+  "child_max_rss_bytes_macos": 2713944064
+}

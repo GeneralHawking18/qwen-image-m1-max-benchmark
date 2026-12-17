@@ -1,0 +1,17 @@
+[
+  [
+    "unsloth/Qwen-Image-2.1-GGUF",
+    "2c31ccd392b367a6637841a143813320a02dff55",
+    "qwen-image-2.1-Q4_K_M.gguf"
+  ],
+  [
+    "unsloth/Qwen-Image-2.1-FP8",
+    "d67caebb412f98c968f9be41b3a8cea80b3e039a",
+    "vae/qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  [
+    "unsloth/Qwen3-VL-8B-Instruct-GGUF",
+    "b93a7ee713758252c555be4210c00540df954dc2",
+    "Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf"
+  ]
+]

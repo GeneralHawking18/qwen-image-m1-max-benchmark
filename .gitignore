@@ -1,0 +1,24 @@
+# Backend sources, builds and binaries
+build/
+vendor/
+
+# Model weights
+models/
+models-*/
+*.gguf
+*.safetensors
+*.qipack
+
+# Local run outputs and logs
+outputs/
+results-native/runs/
+results-native/q4/
+*.log
+results/server.log
+results/run-[2-9].png
+
+# Python / OS
+.venv*/
+__pycache__/
+*.pyc
+.DS_Store
